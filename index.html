@@ -1,1 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A TEST | Cyber Lab</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d12;color:#d8e5ed;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px;background:#101923;
+ border-bottom:1px solid #1d3740;
+ display:flex;justify-content:space-between;
+ align-items:center
+}
+.logo{color:#00ff9c;font-size:23px;font-weight:bold}
+.status{color:#00ff9c;font-size:12px}
+main{max-width:900px;margin:30px auto;padding:15px}
+h1{color:#00ff9c}
+.panel{
+ background:#101923;border:1px solid #25404a;
+ padding:20px;border-radius:12px;margin:18px 0
+}
+button{
+ background:#063d32;color:#00ff9c;
+ border:1px solid #00ff9c;padding:12px;
+ border-radius:7px;cursor:pointer;margin:5px
+}
+input{
+ background:#080d12;color:white;
+ border:1px solid #34505b;padding:13px;
+ width:100%;border-radius:7px;margin:10px 0
+}
+.result{
+ background:#070b0f;padding:15px;
+ border-radius:7px;min-height:45px;
+ color:#00ff9c;overflow-wrap:anywhere
+}
+.small{color:#8299a5;font-size:13px}
+footer{text-align:center;color:#627782;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">A_TEST.exe</div>
+ <div class="status">● LAB ONLINE</div>
+</header>
 
+<main>
+ <h1>Cyber Security Lab</h1>
+ <p class="small">Welcome to your private training environment.</p>
+
+ <section class="panel">
+  <h3>01 / Login Simulator</h3>
+  <p class="small">Try the demo login system.</p>
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">Test Login</button>
+  <div class="result" id="loginResult">Waiting...</div>
+  <p class="small">Demo credentials: admin / test123</p>
+ </section>
+
+ <section class="panel">
+  <h3>02 / SQL Injection Simulator</h3>
+  <p class="small">This simulator detects suspicious SQL-like input. It does not connect to a database.</p>
+  <input id="sql" placeholder="Enter a test input">
+  <button onclick="sqlTest()">Analyze Input</button>
+  <div class="result" id="sqlResult">Waiting...</div>
+ </section>
+
+ <section class="panel">
+  <h3>03 / XSS Simulator</h3>
+  <p class="small">Test how a website should handle potentially unsafe text. Nothing is executed.</p>
+  <input id="xss" placeholder="Enter text to analyze">
+  <button onclick="xssTest()">Scan Input</button>
+  <div class="result" id="xssResult">Waiting...</div>
+ </section>
+
+ <section class="panel">
+  <h3>04 / Security Scanner</h3>
+  <p class="small">Local educational checks.</p>
+  <button onclick="scan()">Run Scan</button>
+  <div class="result" id="scanResult">Scanner ready.</div>
+ </section>
+</main>
+
+<footer>A TEST Cyber Lab | Educational Use Only</footer>
+
+<script>
+function login(){
+ const u=document.getElementById('user').value;
+ const p=document.getElementById('pass').value;
+ document.getElementById('loginResult').textContent=
+ (u==='admin'&&p==='test123')
+ ? 'DEMO LOGIN SUCCESSFUL'
+ : 'ACCESS DENIED';
+}
+
+function sqlTest(){
+ const v=document.getElementById('sql').value;
+ const suspicious=/('|--|;|union|select|or\s+1\s*=\s*1)/i.test(v);
+ document.getElementById('sqlResult').textContent=
+ suspicious
+ ? 'WARNING: SQL-like suspicious pattern detected. Simulation only.'
+ : 'No known suspicious pattern detected.';
+}
+
+function xssTest(){
+ const v=document.getElementById('xss').value;
+ const suspicious=/<\s*script|javascript:|onerror\s*=/i.test(v);
+ document.getElementById('xssResult').textContent=
+ suspicious
+ ? 'WARNING: Potential XSS pattern detected. Input was not executed.'
+ : 'No known XSS pattern detected.';
+}
+
+function scan(){
+ document.getElementById('scanResult').textContent=
+ 'LOCAL SCAN COMPLETE | 4 training modules available | No external systems scanned.';
+}
+</script>
+</body>
+</html>
